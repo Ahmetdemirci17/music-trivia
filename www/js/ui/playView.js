@@ -54,9 +54,6 @@ export function renderPlayView(rootEl, params, callbacks) {
     const totalQ = session.questions.length;
     const noteCount = q.notes.length;
     const tempoMult = getCurrentTempoMultiplier(session);
-    const livesHtml = session.isEndless
-      ? `<span class="status-metric" aria-label="${session.lives} can">Can <strong style="color:var(--danger);letter-spacing:2px;">${'♥'.repeat(session.lives)}${'♡'.repeat(session.maxLives - session.lives)}</strong></span>`
-      : '';
     const speedHtml = session.isEndless
       ? `<span class="status-metric">Hız <strong style="color:var(--accent);">${tempoMult.toFixed(2)}×</strong></span>`
       : '';
@@ -72,7 +69,6 @@ export function renderPlayView(rootEl, params, callbacks) {
           ${speedHtml}
         </div>
         <div class="status-pill-group">
-          ${livesHtml}
           <span class="status-metric">Puan <strong>${session.score}</strong></span>
           <span class="status-metric">Seri <strong>${session.streak}</strong></span>
         </div>
@@ -223,9 +219,7 @@ export function renderPlayView(rootEl, params, callbacks) {
     btnUndo.disabled = !isAnswering || session.userNotes.length === 0;
     btnClear.disabled = !isAnswering || session.userNotes.length === 0;
     btnNext.classList.toggle('hidden', !isFeedback);
-    const isFinalStep = session.isEndless
-      ? session.lives <= 0
-      : session.questionIndex + 1 >= session.questions.length;
+    const isFinalStep = !session.isEndless && session.questionIndex + 1 >= session.questions.length;
     btnNext.innerHTML = isFinalStep
       ? `<span>Sonuçları Gör</span> ${ICONS.arrowRight}`
       : `<span>Sonraki Soru</span> ${ICONS.arrowRight}`;

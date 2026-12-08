@@ -44,8 +44,6 @@ export function createChapterSession(instrumentId, chapterNumber) {
     userNotes: [],
     correctCount: 0,
     answeredCount: 0,
-    lives: isEndless ? 3 : null,
-    maxLives: isEndless ? 3 : null,
     score: 0,
     streak: 0,
     bestStreak: 0,
@@ -84,9 +82,6 @@ export function evaluateCurrentAnswer(session) {
     session.score += 100 + q.notes.length * 25 + (session.streak - 1) * 20 + speedBonus;
   } else {
     session.streak = 0;
-    if (session.isEndless && session.lives > 0) {
-      session.lives -= 1;
-    }
   }
 
   session.lastResult = {
@@ -100,10 +95,6 @@ export function evaluateCurrentAnswer(session) {
 
 export function advanceQuestion(session) {
   if (session.isEndless) {
-    if (session.lives <= 0) {
-      session.phase = 'SUMMARY';
-      return false;
-    }
     const prevQ = getCurrentQuestion(session);
     const nextIndex = session.questionIndex + 1;
     const nextQ = generateVirtuosoQuestion(
