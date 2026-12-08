@@ -7,7 +7,8 @@ const INSTRUMENT_MIX = {
   xylophone: { gain: 0.92, tail: 0.25 },
   guitar:    { gain: 1.15, tail: 0.48 },
   flute:     { gain: 0.95, tail: 0.18 },
-  violin:    { gain: 0.95, tail: 0.22 }
+  violin:    { gain: 0.95, tail: 0.22 },
+  drums:     { gain: 1.15, tail: 0.35 }
 };
 
 class AudioEngine {

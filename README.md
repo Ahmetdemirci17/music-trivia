@@ -26,14 +26,16 @@ Dokunmatik uyumlu interaktif enstrüman çizimi, melodi slotları ve mobil güve
 
 ## Öne Çıkan Özellikler
 
-- **Gerçek Akustik Enstrüman Sesleri (`FluidR3_GM`):** 5 enstrümana ait **45 adet gerçek MP3 kaydı** (`www/assets/sounds/`, toplam ~960 KB) yerel olarak gömülüdür. İnternet bağlantısı olmadan hem tarayıcıda hem Android APK içinde sıfır gecikmeyle çalışır.
-- **5 Enstrüman & İnteraktif SVG Çizimleri:** Oyuncu dinlediği notaları doğrudan ilgili enstrümanın çizimi üzerinde görür ve dokunarak çalar:
+- **Gerçek Akustik Enstrüman Sesleri (`FluidR3_GM` & `Tone.js Acoustic Kit`):** 6 enstrümana ait **51 adet gerçek MP3 kaydı** (`www/assets/sounds/`, toplam ~1 MB) yerel olarak gömülüdür. İnternet bağlantısı olmadan hem tarayıcıda hem Android APK içinde sıfır gecikmeyle çalışır.
+- **6 Enstrüman & İnteraktif SVG Çizimleri:** Oyuncu dinlediği notaları veya ritimleri doğrudan ilgili enstrümanın çizimi üzerinde görür ve dokunarak çalar:
   - **Piyano:** Beyaz ve siyah tuşlardan oluşan tam oktav klavye (`Do4–Do5`).
   - **Ksilofon:** Renkli, kademeli ahşap çubuklar (`Do5–Do6`).
   - **Akustik Gitar:** 6 telli klavye ve perde pozisyonları üzerinde nota rozetleri (`Mi3–Mi4`).
   - **Yan Flüt:** Gövde ve nota tuş pozisyonları (`Do5–Do6`).
   - **Keman:** 4 telli (`Sol - Re - La - Mi`) keman klavyesi ve parmak pozisyonları.
-- **30 Aşamalı Bölüm (5 Enstrüman × 6 Bölüm):** Tek notadan 6 notalık karmaşık melodilere kadar kademeli kulak eğitimi.
+  - **Bateri (Drum Kit):** Gerçek akustik davul seti (`Kick`, `Trampet`, `Hi-Hat`, `Tom 1`, `Tom 2`, `Alt Tom`).
+- **36 Aşamalı Bölüm (6 Enstrüman × 6 Bölüm):** Tek notadan 6 notalık karmaşık melodilere / ritim kalıplarına kadar kademeli kulak eğitimi.
+- **Dinamik Kar Yağışı Arka Planı & Kaydırmasız Mobil Arayüz:** Ana sayfada beyaz `♪` notaları, seçilen her enstrümanın bölüm ve oyun ekranlarında ise o enstrümanın kendi beyaz simgeleri süzülür; mobil görünümde hem ana sayfa hem bölüm seçimi tek ekrana (**2×3 Bento**) sığar.
 - **Öğretici Geri Bildirim:** Yanlış cevap verildiğinde doğru melodi enstrüman çizimi üzerinde altın vurguyla tek tek çalınarak gösterilir.
 - **Serbest Çalma (Pratik) Modu:** Her enstrümanda puan kaygısı olmadan özgürce nota ve tını pratiği.
 - **Kişiselleştirilebilir Ayarlar:** `Do-Re-Mi` / `C-D-E` / `İkisi` nota gösterimi, melodi hızı (`Yavaş / Normal / Hızlı`), ses seviyesi, nota etiketlerini gizleme (zor mod) ve tüm bölümlere serbest erişim.
@@ -115,4 +117,4 @@ music-trivia/
 
 ## Ses Kaynakları & Lisans
 
-- Akustik enstrüman örnekleri, açık kaynaklı [FluidR3_GM (midi-js-soundfonts)](https://github.com/gleitz/midi-js-soundfonts) ses kütüphanesinden alınmıştır.
+- Akustik enstrüman örnekleri, açık kaynaklı [FluidR3_GM (midi-js-soundfonts)](https://github.com/gleitz/midi-js-soundfonts) ve [Tone.js Audio (acoustic-kit)](https://github.com/Tonejs/audio) kütüphanelerinden alınmıştır.

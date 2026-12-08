@@ -1,4 +1,4 @@
-const CACHE_NAME = 'music-trivia-v7';
+const CACHE_NAME = 'music-trivia-v9';
 const ASSETS = [
   './',
   './index.html',
@@ -19,6 +19,7 @@ const ASSETS = [
   './js/instruments/guitarSvg.js',
   './js/instruments/fluteSvg.js',
   './js/instruments/violinSvg.js',
+  './js/instruments/drumsSvg.js',
   './js/ui/icons.js',
   './js/ui/homeView.js',
   './js/ui/chapterView.js',

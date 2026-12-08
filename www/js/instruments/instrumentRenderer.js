@@ -3,13 +3,15 @@ import { buildXylophoneSvg } from './xylophoneSvg.js';
 import { buildGuitarSvg } from './guitarSvg.js';
 import { buildFluteSvg } from './fluteSvg.js';
 import { buildViolinSvg } from './violinSvg.js';
+import { buildDrumsSvg } from './drumsSvg.js';
 
 const BUILDERS = {
   piano: buildPianoSvg,
   xylophone: buildXylophoneSvg,
   guitar: buildGuitarSvg,
   flute: buildFluteSvg,
-  violin: buildViolinSvg
+  violin: buildViolinSvg,
+  drums: buildDrumsSvg
 };
 
 /**

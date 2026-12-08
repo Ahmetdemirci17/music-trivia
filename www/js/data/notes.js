@@ -52,7 +52,14 @@ export function formatNote(midi, mode = 'solfege', showOctave = false) {
  * with another note in the same instrument (e.g. C4 and C5 on Piano), so we can
  * label the higher octave clearly (e.g. "Do'" or "C5").
  */
-export function formatNoteForInstrument(midi, instrumentNotes, mode = 'solfege') {
+export function formatNoteForInstrument(midi, instrumentNotes, mode = 'solfege', instrument = null) {
+  // Percussion / drum kit uses custom piece labels instead of pitch names
+  if (instrument && instrument.customLabels && instrument.customLabels[midi]) {
+    const entry = instrument.customLabels[midi];
+    if (mode === 'letter') return entry.en;
+    return entry.tr;
+  }
+
   const pc = ((midi % 12) + 12) % 12;
   const samePitchClass = instrumentNotes.filter((n) => ((n % 12) + 12) % 12 === pc);
   const needsOctave = samePitchClass.length > 1;

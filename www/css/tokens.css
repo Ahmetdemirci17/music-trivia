@@ -81,3 +81,10 @@
   --accent-soft: rgba(255, 55, 95, 0.15);
   --accent-glow: rgba(255, 55, 95, 0.34);
 }
+
+[data-instrument="drums"] {
+  --accent: #bf5af2;
+  --accent-hover: #da8fff;
+  --accent-soft: rgba(191, 90, 242, 0.15);
+  --accent-glow: rgba(191, 90, 242, 0.34);
+}

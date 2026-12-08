@@ -49,11 +49,11 @@ export function renderHomeView(rootEl, { onSelectInstrument }) {
       </p>
       <div class="hero-metrics" aria-label="Oyun Özeti">
         <div class="hero-metric">
-          <strong>5</strong>
+          <strong>${INSTRUMENTS.length}</strong>
           <span>Enstrüman</span>
         </div>
         <div class="hero-metric">
-          <strong>30</strong>
+          <strong>${INSTRUMENTS.length * totalChapters}</strong>
           <span>Aşamalı Bölüm</span>
         </div>
         <div class="hero-metric">

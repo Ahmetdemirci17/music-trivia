@@ -156,9 +156,9 @@ export function renderPlayView(rootEl, params, callbacks) {
         cls += ' playing';
         mainText = '♪';
       } else if (session.phase === 'FEEDBACK' && session.lastResult) {
-        const expectedLabel = formatNoteForInstrument(expectedMidi, instrument.allNotes, notation);
+        const expectedLabel = formatNoteForInstrument(expectedMidi, instrument.allNotes, notation, instrument);
         const actualLabel = userMidi !== undefined
-          ? formatNoteForInstrument(userMidi, instrument.allNotes, notation)
+          ? formatNoteForInstrument(userMidi, instrument.allNotes, notation, instrument)
           : '—';
         if (userMidi === expectedMidi) {
           cls += ' correct';
@@ -170,7 +170,7 @@ export function renderPlayView(rootEl, params, callbacks) {
         }
       } else if (userMidi !== undefined) {
         cls += ' filled';
-        mainText = formatNoteForInstrument(userMidi, instrument.allNotes, notation);
+        mainText = formatNoteForInstrument(userMidi, instrument.allNotes, notation, instrument);
       }
 
       return `<div class="${cls}"><span>${mainText}</span>${extraHtml}</div>`;
@@ -414,7 +414,7 @@ function mountFreePlay(rootEl, instrument, settings, getCtrl, setCtrl) {
       audioEngine.playNote(instrument.id, midi, instrument.noteDuration);
       ctrl.highlightNote(midi, 'is-active', 340);
 
-      const label = formatNoteForInstrument(midi, instrument.allNotes, storage.getSettings().notation);
+      const label = formatNoteForInstrument(midi, instrument.allNotes, storage.getSettings().notation, instrument);
       recentNotes.push(label);
       if (recentNotes.length > 8) recentNotes.shift();
 

@@ -67,6 +67,27 @@ export const INSTRUMENTS = [
     basicNotes: [55, 57, 62, 64, 69],
     noteDuration: 0.76,
     hintText: 'Dinlediğin notaları keman telleri üzerindeki pozisyonlara dokunarak göster.'
+  },
+  {
+    id: 'drums',
+    name: 'Bateri',
+    tagline: 'Akustik davul seti, ritim kalıpları ve perküsyon',
+    emoji: '🥁',
+    accent: '#bf5af2',
+    // Kick (36), Snare (38), Hi-Hat (42), Floor Tom (43), Mid Tom (45), High Tom (48)
+    allNotes: [36, 38, 42, 48, 45, 43],
+    diatonicNotes: [36, 38, 42, 48, 45, 43],
+    basicNotes: [36, 38, 42, 48],
+    customLabels: {
+      36: { tr: 'Kick', en: 'Kick' },
+      38: { tr: 'Trampet', en: 'Snare' },
+      42: { tr: 'Hi-Hat', en: 'Hi-Hat' },
+      48: { tr: 'Tom 1', en: 'High Tom' },
+      45: { tr: 'Tom 2', en: 'Mid Tom' },
+      43: { tr: 'Alt Tom', en: 'Floor' }
+    },
+    noteDuration: 0.45,
+    hintText: 'Dinlediğin ritmi bateri setindeki davul ve zillere sırayla vurarak göster.'
   }
 ];
 

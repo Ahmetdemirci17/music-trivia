@@ -12,6 +12,8 @@ export const ICONS = {
 
   violin: `<svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4l3 3-6.5 6.5a4.8 4.8 0 0 1-1.2 5.4l-1.6 1.6a4.5 4.5 0 0 1-6.4-6.4l1.6-1.6a4.8 4.8 0 0 1 5.4-1.2L21 4z"/><line x1="11.5" y1="16.5" x2="14.5" y2="19.5"/></svg>`,
 
+  drums: `<svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="14" cy="11" rx="9" ry="4"/><path d="M5 11v7c0 2.2 4 4 9 4s9-1.8 9-4v-7"/><line x1="8" y1="5" x2="13" y2="10"/><line x1="20" y1="5" x2="15" y2="10"/></svg>`,
+
   speaker: `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
 
   undo: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>`,
