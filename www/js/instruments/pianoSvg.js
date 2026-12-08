@@ -11,12 +11,12 @@ const BLACK_KEYS = [
 
 export function buildPianoSvg(instrument, notationMode) {
   const w = 720;
-  const h = 250;
-  const padX = 24;
-  const topY = 34;
+  const h = 244;
+  const padX = 20;
+  const topY = 24;
   const keyW = (w - padX * 2) / WHITE_KEYS.length;
-  const keyH = 196;
-  const blackW = keyW * 0.62;
+  const keyH = 198;
+  const blackW = keyW * 0.6;
   const blackH = 118;
 
   const whiteEls = WHITE_KEYS.map((midi, i) => {
@@ -25,9 +25,8 @@ export function buildPianoSvg(instrument, notationMode) {
     const fontSize = notationMode === 'both' ? 12 : 16;
     return `
       <g class="inst-note-hit piano-white" data-midi="${midi}" role="button" tabindex="0" aria-label="${label}">
-        <rect class="key-body" x="${x + 1.5}" y="${topY}" width="${keyW - 3}" height="${keyH}" rx="8" fill="url(#pianoWhiteGrad)" stroke="#94a3b8" stroke-width="1.5" />
-        <rect x="${x + 4}" y="${topY + keyH - 12}" width="${keyW - 8}" height="8" rx="4" fill="#cbd5e1" opacity="0.65" />
-        <text class="inst-note-label" x="${x + keyW / 2}" y="${topY + keyH - 36}" fill="#1e293b" font-size="${fontSize}">${label}</text>
+        <rect class="key-body" x="${x + 1.5}" y="${topY}" width="${keyW - 3}" height="${keyH}" rx="7" fill="url(#pianoWhiteGrad)" stroke="#d4d4d8" stroke-width="1.2" />
+        <text class="inst-note-label" x="${x + keyW / 2}" y="${topY + keyH - 30}" fill="#18181b" font-size="${fontSize}">${label}</text>
       </g>
     `;
   }).join('');
@@ -38,9 +37,9 @@ export function buildPianoSvg(instrument, notationMode) {
     const fontSize = notationMode === 'both' ? 9.5 : 12;
     return `
       <g class="inst-note-hit piano-black" data-midi="${midi}" role="button" tabindex="0" aria-label="${label}">
-        <rect class="key-body" x="${x}" y="${topY}" width="${blackW}" height="${blackH}" rx="7" fill="url(#pianoBlackGrad)" stroke="#0f172a" stroke-width="1.5" />
-        <rect x="${x + 5}" y="${topY + 6}" width="${blackW - 10}" height="${blackH - 28}" rx="4" fill="#334155" opacity="0.45" />
-        <text class="inst-note-label" x="${x + blackW / 2}" y="${topY + blackH - 20}" fill="#f8fafc" font-size="${fontSize}">${label}</text>
+        <rect class="key-body" x="${x}" y="${topY}" width="${blackW}" height="${blackH}" rx="6" fill="url(#pianoBlackGrad)" stroke="#000000" stroke-width="1.4" />
+        <rect x="${x + 4}" y="${topY + 5}" width="${blackW - 8}" height="${blackH - 26}" rx="3" fill="#ffffff" opacity="0.06" />
+        <text class="inst-note-label" x="${x + blackW / 2}" y="${topY + blackH - 18}" fill="#fafafa" font-size="${fontSize}">${label}</text>
       </g>
     `;
   }).join('');
@@ -49,21 +48,20 @@ export function buildPianoSvg(instrument, notationMode) {
     <svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-label="Piyano Klavyesi">
       <defs>
         <linearGradient id="pianoFrameGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#2a2f4a" />
-          <stop offset="100%" stop-color="#14182c" />
+          <stop offset="0%" stop-color="#18181b" />
+          <stop offset="100%" stop-color="#09090b" />
         </linearGradient>
         <linearGradient id="pianoWhiteGrad" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#ffffff" />
-          <stop offset="85%" stop-color="#f1f5f9" />
-          <stop offset="100%" stop-color="#e2e8f0" />
+          <stop offset="88%" stop-color="#f4f4f5" />
+          <stop offset="100%" stop-color="#e4e4e7" />
         </linearGradient>
         <linearGradient id="pianoBlackGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#334155" />
-          <stop offset="100%" stop-color="#0f172a" />
+          <stop offset="0%" stop-color="#27272a" />
+          <stop offset="100%" stop-color="#09090b" />
         </linearGradient>
       </defs>
-      <rect x="6" y="6" width="${w - 12}" height="${h - 12}" rx="18" fill="url(#pianoFrameGrad)" stroke="rgba(255,255,255,0.14)" stroke-width="2" />
-      <rect x="${padX}" y="${topY - 6}" width="${w - padX * 2}" height="7" rx="3" fill="#b91c1c" />
+      <rect x="6" y="6" width="${w - 12}" height="${h - 12}" rx="16" fill="url(#pianoFrameGrad)" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
       ${whiteEls}
       ${blackEls}
     </svg>

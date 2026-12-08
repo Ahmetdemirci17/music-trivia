@@ -48,10 +48,10 @@
 
 /* Refined Apple-calibrated instrument accents */
 [data-instrument="piano"] {
-  --accent: #0a84ff;
-  --accent-hover: #409cff;
-  --accent-soft: rgba(10, 132, 255, 0.15);
-  --accent-glow: rgba(10, 132, 255, 0.34);
+  --accent: #f5f5f7;
+  --accent-hover: #ffffff;
+  --accent-soft: rgba(255, 255, 255, 0.12);
+  --accent-glow: rgba(255, 255, 255, 0.28);
 }
 
 [data-instrument="xylophone"] {

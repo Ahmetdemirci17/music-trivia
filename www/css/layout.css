@@ -656,6 +656,10 @@ body.is-play .clef-backdrop {
   background: var(--accent-hover);
 }
 
+[data-instrument="piano"] .btn-primary {
+  color: #09090b;
+}
+
 .btn-secondary {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid var(--border-strong);

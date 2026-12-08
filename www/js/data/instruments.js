@@ -8,7 +8,7 @@ export const INSTRUMENTS = [
     name: 'Piyano',
     tagline: 'Berrak tuş tınıları ve tam oktav klavye',
     emoji: '🎹',
-    accent: '#0a84ff',
+    accent: '#f5f5f7',
     // C4 to C5 including sharps (13 keys)
     allNotes: [60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72],
     diatonicNotes: [60, 62, 64, 65, 67, 69, 71, 72],

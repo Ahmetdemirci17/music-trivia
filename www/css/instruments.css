@@ -32,9 +32,9 @@
   filter: brightness(1.28) drop-shadow(0 0 16px rgba(255, 214, 10, 0.92));
 }
 
-/* Piano specific highlight overrides */
+/* Piano specific highlight overrides (minimalist monochrome) */
 .piano-white.is-active rect.key-body {
-  fill: #d6eaff;
+  fill: #d4d4d8;
 }
 .piano-white.is-correct rect.key-body {
   fill: #b9f6ca;
@@ -47,7 +47,7 @@
 }
 
 .piano-black.is-active rect.key-body {
-  fill: #0a84ff;
+  fill: #52525b;
 }
 .piano-black.is-correct rect.key-body {
   fill: #30d158;
