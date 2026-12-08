@@ -1,40 +1,40 @@
 :root {
-  /* Apple Dark Studio Palette */
-  --bg-deep: #000000;
-  --bg-elevated: #111113;
-  --bg-card: rgba(28, 28, 30, 0.78);
-  --bg-card-solid: #1c1c1e;
-  --bg-card-hover: rgba(44, 44, 46, 0.88);
-  --bg-glass: rgba(18, 18, 20, 0.72);
+  /* Warm Analog Studio Palette (Stitch Design System) */
+  --bg-deep: #0d0c0b;
+  --bg-elevated: #161412;
+  --bg-card: rgba(28, 25, 22, 0.84);
+  --bg-card-solid: #1c1916;
+  --bg-card-hover: rgba(41, 36, 31, 0.92);
+  --bg-glass: rgba(18, 16, 14, 0.8);
 
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --border-subtle: rgba(244, 239, 230, 0.09);
+  --border-strong: rgba(217, 164, 65, 0.24);
+  --specular-top: inset 0 1px 0 rgba(244, 239, 230, 0.08);
 
-  --text-primary: #f5f5f7;
-  --text-secondary: #a1a1a6;
-  --text-muted: #6e6e73;
+  --text-primary: #f4efe6;
+  --text-secondary: #b5aa9a;
+  --text-muted: #7e7467;
 
-  --accent: #0a84ff;
-  --accent-hover: #2997ff;
-  --accent-soft: rgba(10, 132, 255, 0.14);
-  --accent-glow: rgba(10, 132, 255, 0.32);
+  --accent: #d9a441;
+  --accent-hover: #e8b85c;
+  --accent-soft: rgba(217, 164, 65, 0.14);
+  --accent-glow: rgba(217, 164, 65, 0.3);
 
-  --gold: #ffd60a;
-  --gold-soft: rgba(255, 214, 10, 0.14);
-  --success: #30d158;
-  --success-soft: rgba(48, 209, 88, 0.16);
-  --danger: #ff453a;
-  --danger-soft: rgba(255, 69, 58, 0.16);
+  --gold: #e5b754;
+  --gold-soft: rgba(229, 183, 84, 0.15);
+  --success: #5ea87d;
+  --success-soft: rgba(94, 168, 125, 0.16);
+  --danger: #d95d4e;
+  --danger-soft: rgba(217, 93, 78, 0.16);
 
-  --radius-sm: 12px;
-  --radius-md: 18px;
-  --radius-lg: 24px;
-  --radius-xl: 28px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
   --radius-pill: 999px;
 
-  --shadow-card: 0 20px 48px rgba(0, 0, 0, 0.52);
-  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.32);
+  --shadow-card: 0 20px 44px rgba(0, 0, 0, 0.56);
+  --shadow-soft: 0 8px 22px rgba(0, 0, 0, 0.36);
 
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -43,48 +43,49 @@
   --safe-left: env(safe-area-inset-left, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
 
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-/* Refined Apple-calibrated instrument accents */
+/* Warm Analog Studio instrument accents */
 [data-instrument="piano"] {
-  --accent: #f5f5f7;
+  --accent: #f4efe6;
   --accent-hover: #ffffff;
-  --accent-soft: rgba(255, 255, 255, 0.12);
-  --accent-glow: rgba(255, 255, 255, 0.28);
+  --accent-soft: rgba(244, 239, 230, 0.12);
+  --accent-glow: rgba(244, 239, 230, 0.26);
 }
 
 [data-instrument="xylophone"] {
-  --accent: #ff9f0a;
-  --accent-hover: #ffb340;
-  --accent-soft: rgba(255, 159, 10, 0.15);
-  --accent-glow: rgba(255, 159, 10, 0.34);
+  --accent: #e09132;
+  --accent-hover: #f0a74d;
+  --accent-soft: rgba(224, 145, 50, 0.16);
+  --accent-glow: rgba(224, 145, 50, 0.32);
 }
 
 [data-instrument="guitar"] {
-  --accent: #d99352;
-  --accent-hover: #e8ab71;
-  --accent-soft: rgba(217, 147, 82, 0.15);
-  --accent-glow: rgba(217, 147, 82, 0.34);
+  --accent: #c97b4b;
+  --accent-hover: #dc9263;
+  --accent-soft: rgba(201, 123, 75, 0.16);
+  --accent-glow: rgba(201, 123, 75, 0.32);
 }
 
 [data-instrument="flute"] {
-  --accent: #64d2ff;
-  --accent-hover: #8be0ff;
-  --accent-soft: rgba(100, 210, 255, 0.15);
-  --accent-glow: rgba(100, 210, 255, 0.34);
+  --accent: #7ab8c9;
+  --accent-hover: #96cddc;
+  --accent-soft: rgba(122, 184, 201, 0.15);
+  --accent-glow: rgba(122, 184, 201, 0.3);
 }
 
 [data-instrument="violin"] {
-  --accent: #ff375f;
-  --accent-hover: #ff6482;
-  --accent-soft: rgba(255, 55, 95, 0.15);
-  --accent-glow: rgba(255, 55, 95, 0.34);
+  --accent: #c95663;
+  --accent-hover: #df707d;
+  --accent-soft: rgba(201, 86, 99, 0.16);
+  --accent-glow: rgba(201, 86, 99, 0.32);
 }
 
 [data-instrument="drums"] {
-  --accent: #bf5af2;
-  --accent-hover: #da8fff;
-  --accent-soft: rgba(191, 90, 242, 0.15);
-  --accent-glow: rgba(191, 90, 242, 0.34);
+  --accent: #a97ac9;
+  --accent-hover: #bf94dc;
+  --accent-soft: rgba(169, 122, 201, 0.16);
+  --accent-glow: rgba(169, 122, 201, 0.32);
 }

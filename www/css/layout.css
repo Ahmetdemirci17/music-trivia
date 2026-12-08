@@ -11,8 +11,8 @@ body {
   padding: 0;
   min-height: 100%;
   background:
-    radial-gradient(ellipse 75% 45% at 50% -8%, rgba(10, 132, 255, 0.13), transparent 70%),
-    radial-gradient(ellipse 55% 40% at 85% 100%, rgba(255, 55, 95, 0.06), transparent 65%),
+    radial-gradient(ellipse 75% 45% at 50% -8%, rgba(217, 164, 65, 0.11), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 85% 100%, rgba(201, 123, 75, 0.06), transparent 65%),
     var(--bg-deep);
   color: var(--text-primary);
   font-family: var(--font-sans);
@@ -63,8 +63,8 @@ body.is-play .clef-backdrop {
 .clef-item {
   position: absolute;
   top: -36px;
-  color: #ffffff;
-  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.58));
+  color: #f4efe6;
+  filter: drop-shadow(0 0 5px rgba(217, 164, 65, 0.38));
   user-select: none;
   will-change: transform;
   animation: noteSnowFall var(--clef-dur, 16s) linear infinite;
@@ -168,9 +168,10 @@ body.is-play .clef-backdrop {
 
 .brand-text h1 {
   margin: 0;
-  font-size: 1.02rem;
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -219,8 +220,8 @@ body.is-play .clef-backdrop {
   gap: 6px;
   padding: 7px 13px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--border-subtle);
+  background: rgba(217, 164, 65, 0.1);
+  border: 1px solid rgba(217, 164, 65, 0.28);
   font-weight: 600;
   font-size: 0.84rem;
   font-variant-numeric: tabular-nums;
@@ -271,12 +272,11 @@ body.is-play .clef-backdrop {
   gap: 7px;
   padding: 6px 14px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(244, 239, 230, 0.04);
   border: 1px solid var(--border-subtle);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   color: var(--text-secondary);
 }
 
@@ -290,14 +290,12 @@ body.is-play .clef-backdrop {
 
 .hero-editorial h2 {
   margin: 0;
-  font-size: clamp(2rem, 5vw, 3.1rem);
-  font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.04em;
-  background: linear-gradient(180deg, #ffffff 10%, #a1a1a6 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 5.2vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
 }
 
 .hero-editorial p {
