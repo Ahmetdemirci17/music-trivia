@@ -17,10 +17,19 @@ export function renderChapterView(rootEl, instrumentId, { onStartChapter, onStar
   const chapters = getChaptersForInstrument(instrumentId);
   const prog = storage.getInstrumentProgress(instrumentId, chapters.length);
 
+  const virtuosoBest = storage.getVirtuosoBest(instrumentId);
+
   const chapterCardsHtml = chapters.map((ch) => {
     const unlocked = storage.isChapterUnlocked(instrumentId, ch.chapter);
     const stars = storage.getChapterStars(instrumentId, ch.chapter);
-    const noteLabel = ch.noteCount === 1 ? '1 Nota' : `${ch.noteCount} Notalı Melodi`;
+    const noteLabel = ch.isEndless
+      ? '6+ Nota · Hızlanan'
+      : ch.noteCount === 1
+        ? '1 Nota'
+        : `${ch.noteCount} Notalı Melodi`;
+    const metaRight = ch.isEndless
+      ? (virtuosoBest.bestCorrect > 0 ? `Rekor: ${virtuosoBest.bestCorrect}` : 'Sonsuz')
+      : `${ch.questionCount} Soru`;
 
     return `
       <button
@@ -38,7 +47,7 @@ export function renderChapterView(rootEl, instrumentId, { onStartChapter, onStar
         <p>${ch.description}</p>
         <div class="chapter-meta">
           <span>${noteLabel}</span>
-          <span>${ch.questionCount} Soru</span>
+          <span>${metaRight}</span>
         </div>
       </button>
     `;

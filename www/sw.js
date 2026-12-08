@@ -1,4 +1,4 @@
-const CACHE_NAME = 'music-trivia-v9';
+const CACHE_NAME = 'music-trivia-v10';
 const ASSETS = [
   './',
   './index.html',

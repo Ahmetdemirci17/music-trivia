@@ -53,7 +53,7 @@ Her enstrümanda **6 bölüm** ve bölüm başına **5 soru** bulunur. Performan
 | **3** | Üçlü Motifler | `3 nota` | 3 notalık akor kırılımları ve motifler |
 | **4** | Dörtlü Cümleler | `4 nota` | 4 notalık melodik cümleler |
 | **5** | Melodi Ustası | `5 nota` | 5 notalık zengin melodiler |
-| **6** | Virtüöz | `6 nota` | 6 notalık karmaşık melodiler (piyanoda kromatik/siyah tuşlar dahil) |
+| **6** | Virtüöz | `6 → 10 nota` | Giderek uzayan ve `1.15× → 1.95×` hızlanan, 3 can + rekor takipli sonsuz ustalık sınavı |
 
 ---
 

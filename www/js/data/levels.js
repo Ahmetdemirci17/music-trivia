@@ -57,9 +57,10 @@ export const CHAPTER_TEMPLATES = [
   {
     chapter: 6,
     title: 'Virtüöz',
-    description: '6 notalık karmaşık melodilerle kulağını zirveye taşı.',
+    description: 'Giderek uzayan ve hızlanan melodilerle sonsuz ustalık sınavı.',
     noteCount: 6,
-    questionCount: 5,
+    questionCount: 0,
+    isEndless: true,
     poolType: 'all',
     tempoMultiplier: 1.15,
     maxJump: 7
@@ -149,11 +150,44 @@ function buildProceduralMelody(pool, noteCount, maxJump) {
 }
 
 /**
+ * Generates the next progressively harder and faster question for Chapter 6 (Virtüöz).
+ * - Note count escalates: 6 -> 7 -> 8 -> 9 -> 10
+ * - Tempo multiplier escalates: 1.15x up to 1.95x
+ * - Interval jump range widens gradually across the instrument's full pool.
+ */
+export function generateVirtuosoQuestion(instrumentId, questionIndex, previousKey = '') {
+  const inst = getInstrumentById(instrumentId);
+  const pool = getNotePool(inst, 'all');
+
+  // Escalate note length every 2 questions: 6, 6, 7, 7, 8, 8, 9, 9, 10...
+  const noteCount = Math.min(10, 6 + Math.floor(questionIndex / 2));
+  // Escalate playback speed smoothly each question up to 1.95x
+  const tempoMultiplier = Number(Math.min(1.95, 1.15 + questionIndex * 0.09).toFixed(2));
+  const maxJump = Math.min(pool.length - 1, 4 + Math.floor(questionIndex / 2));
+
+  let notes = buildProceduralMelody(pool, noteCount, maxJump);
+  let tries = 0;
+  while (notes.join(',') === previousKey && tries < 10) {
+    notes = buildProceduralMelody(pool, noteCount, maxJump);
+    tries++;
+  }
+
+  return {
+    index: questionIndex,
+    notes,
+    tempoMultiplier
+  };
+}
+
+/**
  * Generates `questionCount` unique questions for a chapter.
  */
 export function generateChapterQuestions(instrumentId, chapterNumber) {
   const inst = getInstrumentById(instrumentId);
   const config = getChapterConfig(instrumentId, chapterNumber);
+  if (config.isEndless) {
+    return [generateVirtuosoQuestion(instrumentId, 0)];
+  }
   const pool = getNotePool(inst, config.poolType);
   const questions = [];
   const usedKeys = new Set();

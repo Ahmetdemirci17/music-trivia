@@ -2,6 +2,7 @@ const STORAGE_KEY = 'music_trivia_save_v1';
 
 const DEFAULT_DATA = {
   starsByChapter: {},
+  virtuosoBestByInstrument: {},
   settings: {
     notation: 'solfege', // 'solfege' | 'letter' | 'both'
     tempo: 'normal',     // 'slow' | 'normal' | 'fast'
@@ -18,6 +19,7 @@ function loadRaw() {
     const parsed = JSON.parse(text);
     return {
       starsByChapter: { ...(parsed.starsByChapter || {}) },
+      virtuosoBestByInstrument: { ...(parsed.virtuosoBestByInstrument || {}) },
       settings: { ...DEFAULT_DATA.settings, ...(parsed.settings || {}) }
     };
   } catch {
@@ -88,8 +90,26 @@ class StorageService {
     return Object.values(this.data.starsByChapter).reduce((sum, s) => sum + s, 0);
   }
 
+  getVirtuosoBest(instrumentId) {
+    return this.data.virtuosoBestByInstrument[instrumentId] || { bestScore: 0, bestCorrect: 0 };
+  }
+
+  updateVirtuosoBest(instrumentId, score, correctCount) {
+    const prev = this.getVirtuosoBest(instrumentId);
+    const next = {
+      bestScore: Math.max(prev.bestScore, score),
+      bestCorrect: Math.max(prev.bestCorrect, correctCount)
+    };
+    if (next.bestScore !== prev.bestScore || next.bestCorrect !== prev.bestCorrect) {
+      this.data.virtuosoBestByInstrument[instrumentId] = next;
+      saveRaw(this.data);
+    }
+    return next;
+  }
+
   resetProgress() {
     this.data.starsByChapter = {};
+    this.data.virtuosoBestByInstrument = {};
     saveRaw(this.data);
   }
 }

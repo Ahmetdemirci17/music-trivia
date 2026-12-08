@@ -7,9 +7,11 @@ import { getInstrumentIcon, ICONS } from './icons.js';
 import {
   advanceQuestion,
   calculateStars,
+  calculateVirtuosoStars,
   createChapterSession,
   evaluateCurrentAnswer,
   getCurrentQuestion,
+  getCurrentTempoMultiplier,
   getTempoStepMs
 } from '../state/gameState.js';
 
@@ -51,14 +53,26 @@ export function renderPlayView(rootEl, params, callbacks) {
     const q = getCurrentQuestion(session);
     const totalQ = session.questions.length;
     const noteCount = q.notes.length;
+    const tempoMult = getCurrentTempoMultiplier(session);
+    const livesHtml = session.isEndless
+      ? `<span class="status-metric" aria-label="${session.lives} can">Can <strong style="color:var(--danger);letter-spacing:2px;">${'♥'.repeat(session.lives)}${'♡'.repeat(session.maxLives - session.lives)}</strong></span>`
+      : '';
+    const speedHtml = session.isEndless
+      ? `<span class="status-metric">Hız <strong style="color:var(--accent);">${tempoMult.toFixed(2)}×</strong></span>`
+      : '';
+    const questionMetric = session.isEndless
+      ? `Soru <strong>#${session.questionIndex + 1}</strong>`
+      : `Soru <strong>${session.questionIndex + 1}/${totalQ}</strong>`;
 
     rootEl.innerHTML = `
       <section class="play-status-bar">
         <div class="status-pill-group">
           <span class="status-metric">Bölüm <strong>${session.chapter.chapter}</strong> · ${session.chapter.title}</span>
-          <span class="status-metric">Soru <strong>${session.questionIndex + 1}/${totalQ}</strong></span>
+          <span class="status-metric">${questionMetric}</span>
+          ${speedHtml}
         </div>
         <div class="status-pill-group">
+          ${livesHtml}
           <span class="status-metric">Puan <strong>${session.score}</strong></span>
           <span class="status-metric">Seri <strong>${session.streak}</strong></span>
         </div>
@@ -78,6 +92,7 @@ export function renderPlayView(rootEl, params, callbacks) {
           <button id="btn-replay" class="btn btn-secondary">${ICONS.speaker} <span>Tekrar Dinle</span></button>
           <button id="btn-undo" class="btn btn-ghost">${ICONS.undo} <span>Geri Al</span></button>
           <button id="btn-clear" class="btn btn-ghost">${ICONS.clear} <span>Temizle</span></button>
+          ${session.isEndless ? `<button id="btn-finish-endless" class="btn btn-ghost">Bitir</button>` : ''}
           <button id="btn-next" class="btn btn-primary hidden"><span>Sonraki Soru</span> ${ICONS.arrowRight}</button>
         </div>
       </section>
@@ -122,6 +137,15 @@ export function renderPlayView(rootEl, params, callbacks) {
       updateSlotsUI();
       updateControlsUI();
     });
+
+    const finishEndlessBtn = rootEl.querySelector('#btn-finish-endless');
+    if (finishEndlessBtn) {
+      finishEndlessBtn.addEventListener('click', () => {
+        audioEngine.stopSequence();
+        session.phase = 'SUMMARY';
+        renderSummary();
+      });
+    }
 
     rootEl.querySelector('#btn-next').addEventListener('click', () => {
       audioEngine.stopSequence();
@@ -199,10 +223,12 @@ export function renderPlayView(rootEl, params, callbacks) {
     btnUndo.disabled = !isAnswering || session.userNotes.length === 0;
     btnClear.disabled = !isAnswering || session.userNotes.length === 0;
     btnNext.classList.toggle('hidden', !isFeedback);
-    btnNext.innerHTML =
-      session.questionIndex + 1 >= session.questions.length
-        ? `<span>Sonuçları Gör</span> ${ICONS.arrowRight}`
-        : `<span>Sonraki Soru</span> ${ICONS.arrowRight}`;
+    const isFinalStep = session.isEndless
+      ? session.lives <= 0
+      : session.questionIndex + 1 >= session.questions.length;
+    btnNext.innerHTML = isFinalStep
+      ? `<span>Sonuçları Gör</span> ${ICONS.arrowRight}`
+      : `<span>Sonraki Soru</span> ${ICONS.arrowRight}`;
 
     banner.className = 'phase-banner';
     wave.classList.toggle('active', isListening);
@@ -230,7 +256,7 @@ export function renderPlayView(rootEl, params, callbacks) {
   function playCurrentQuestion() {
     const q = getCurrentQuestion(session);
     const currentSettings = storage.getSettings();
-    const stepMs = getTempoStepMs(currentSettings.tempo, session.chapter.tempoMultiplier);
+    const stepMs = getTempoStepMs(currentSettings.tempo, getCurrentTempoMultiplier(session));
 
     session.phase = 'LISTENING';
     if (instController) {
@@ -257,7 +283,7 @@ export function renderPlayView(rootEl, params, callbacks) {
 
   function replayCorrectSolution() {
     const q = getCurrentQuestion(session);
-    const stepMs = getTempoStepMs(storage.getSettings().tempo, session.chapter.tempoMultiplier);
+    const stepMs = getTempoStepMs(storage.getSettings().tempo, getCurrentTempoMultiplier(session));
     if (instController) instController.clearHighlights();
 
     audioEngine.playSequence(instrument.id, q.notes, {
@@ -311,9 +337,14 @@ export function renderPlayView(rootEl, params, callbacks) {
 
   function renderSummary() {
     cleanup();
-    const total = session.questions.length;
-    const stars = calculateStars(session.correctCount, total);
+    const total = session.isEndless ? session.answeredCount : session.questions.length;
+    const stars = session.isEndless
+      ? calculateVirtuosoStars(session.correctCount)
+      : calculateStars(session.correctCount, total);
     storage.setChapterStars(instrument.id, session.chapter.chapter, stars);
+    const virtuosoBest = session.isEndless
+      ? storage.updateVirtuosoBest(instrument.id, session.score, session.correctCount)
+      : null;
     if (onStarsUpdated) onStarsUpdated();
 
     const hasNextChapter = session.chapter.chapter < 6;
@@ -328,6 +359,10 @@ export function renderPlayView(rootEl, params, callbacks) {
       stars === 1 ? 'Bölüm Tamamlandı.' :
       'Bir Kez Daha Dene.';
 
+    const bestStatHtml = virtuosoBest
+      ? `<div class="stat-box"><div class="val">${virtuosoBest.bestScore}</div><div class="lbl">Rekor Puan</div></div>`
+      : '';
+
     rootEl.innerHTML = `
       <section class="summary-card">
         <div class="summary-stars" aria-label="${stars} yıldız">${starsHtml}</div>
@@ -336,7 +371,7 @@ export function renderPlayView(rootEl, params, callbacks) {
 
         <div class="summary-stats">
           <div class="stat-box">
-            <div class="val">${session.correctCount} / ${total}</div>
+            <div class="val">${session.isEndless ? session.correctCount : `${session.correctCount} / ${total}`}</div>
             <div class="lbl">Doğru</div>
           </div>
           <div class="stat-box">
@@ -347,6 +382,7 @@ export function renderPlayView(rootEl, params, callbacks) {
             <div class="val">${session.bestStreak}</div>
             <div class="lbl">En İyi Seri</div>
           </div>
+          ${bestStatHtml}
         </div>
 
         <div class="play-actions">
