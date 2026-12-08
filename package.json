@@ -1,0 +1,19 @@
+{
+  "name": "music-trivia",
+  "version": "1.0.0",
+  "description": "Etkileşimli enstrüman çizimleri ve kulak eğitimi tabanlı Music Trivia oyunu (Web + Capacitor Android APK uyumlu).",
+  "private": true,
+  "scripts": {
+    "dev": "python3 -m http.server 8080 --directory www",
+    "cap:init-android": "npx cap add android",
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0"
+  }
+}

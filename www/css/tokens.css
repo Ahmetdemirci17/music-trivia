@@ -1,0 +1,83 @@
+:root {
+  /* Apple Dark Studio Palette */
+  --bg-deep: #000000;
+  --bg-elevated: #111113;
+  --bg-card: rgba(28, 28, 30, 0.78);
+  --bg-card-solid: #1c1c1e;
+  --bg-card-hover: rgba(44, 44, 46, 0.88);
+  --bg-glass: rgba(18, 18, 20, 0.72);
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+
+  --text-primary: #f5f5f7;
+  --text-secondary: #a1a1a6;
+  --text-muted: #6e6e73;
+
+  --accent: #0a84ff;
+  --accent-hover: #2997ff;
+  --accent-soft: rgba(10, 132, 255, 0.14);
+  --accent-glow: rgba(10, 132, 255, 0.32);
+
+  --gold: #ffd60a;
+  --gold-soft: rgba(255, 214, 10, 0.14);
+  --success: #30d158;
+  --success-soft: rgba(48, 209, 88, 0.16);
+  --danger: #ff453a;
+  --danger-soft: rgba(255, 69, 58, 0.16);
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 20px 48px rgba(0, 0, 0, 0.52);
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.32);
+
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+}
+
+/* Refined Apple-calibrated instrument accents */
+[data-instrument="piano"] {
+  --accent: #0a84ff;
+  --accent-hover: #409cff;
+  --accent-soft: rgba(10, 132, 255, 0.15);
+  --accent-glow: rgba(10, 132, 255, 0.34);
+}
+
+[data-instrument="xylophone"] {
+  --accent: #ff9f0a;
+  --accent-hover: #ffb340;
+  --accent-soft: rgba(255, 159, 10, 0.15);
+  --accent-glow: rgba(255, 159, 10, 0.34);
+}
+
+[data-instrument="guitar"] {
+  --accent: #d99352;
+  --accent-hover: #e8ab71;
+  --accent-soft: rgba(217, 147, 82, 0.15);
+  --accent-glow: rgba(217, 147, 82, 0.34);
+}
+
+[data-instrument="flute"] {
+  --accent: #64d2ff;
+  --accent-hover: #8be0ff;
+  --accent-soft: rgba(100, 210, 255, 0.15);
+  --accent-glow: rgba(100, 210, 255, 0.34);
+}
+
+[data-instrument="violin"] {
+  --accent: #ff375f;
+  --accent-hover: #ff6482;
+  --accent-soft: rgba(255, 55, 95, 0.15);
+  --accent-glow: rgba(255, 55, 95, 0.34);
+}
